@@ -1,0 +1,60 @@
+# CampusBrain - Git Ignore File
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# Environment Variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data Directory
+data/uploads/*
+!data/uploads/.gitkeep
+data/db/*
+!data/db/.gitkeep
+backend-api/data/*
+
+# Streamlit
+.streamlit/
+
+# Next.js
+frontend-react/.next/
+frontend-react/node_modules/
+frontend-react/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
