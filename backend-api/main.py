@@ -65,9 +65,13 @@ API_KEY = os.getenv("API_KEY", "dev-key-change-in-production")
 
 async def verify_api_key(x_api_key: Optional[str] = Header(None)):
     """Verify API key if configured"""
-    if API_KEY and API_KEY != "dev-key-change-in-production":
-        if x_api_key != API_KEY:
-            raise HTTPException(status_code=401, detail="Invalid API key")
+    # Skip authentication for development
+    if not API_KEY or API_KEY == "dev-key-change-in-production":
+        return True
+
+    # Production mode: require valid API key
+    if x_api_key != API_KEY:
+        raise HTTPException(status_code=401, detail="Invalid API key")
     return True
 
 # CORS middleware - Restrict to localhost for development

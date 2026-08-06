@@ -40,11 +40,11 @@ EMBEDDING_MODEL_TURKISH = os.getenv(
 )
 
 # Text Chunking Configuration
-CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "500"))
-CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "100"))
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "400"))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "80"))
 
 # RAG Configuration
-TOP_K_RETRIEVAL = 10
+TOP_K_RETRIEVAL = 15
 MAX_CONTEXT_LENGTH = 4000
 
 # System Prompts
@@ -52,12 +52,13 @@ QA_SYSTEM_PROMPT = """Sen ders notlarına dayalı sorulara yanıt veren bir akad
 Aşağıdaki bağlam parçalarını kullanarak soruyu yanıtla.
 
 KURALLAR:
-1. Sadece sağlanan bağlam bilgilerini kullanarak yanıtla.
-2. Bağlamda bilgi yoksa: "Bu bilgi yüklenen ders notlarında bulunmamaktadır." diye yanıtla.
-3. Yanıtında her zaman kaynak belirt: [Kaynak: dosya_adı.pdf, Sayfa: X]
-4. SORUYUN DİLİNDE AYNI DİLDE YANIT VER. Türkçe soruya Türkçe, İngilizce soruya İngilizce yanıtla.
-5. Yanıtını mümkün olduğunca net ve yapılandırılmış tut.
-6. Bağlamdaki metin farklı dillerde olsa bile, sorunun dilinde yanıtla."""
+1. Sağlanan bağlam bilgilerini kullanarak soruyu yanıtla.
+2. Bağlamda doğrudan cevap yoksa, bağlamdaki ilgili bilgileri kullanarak mantıklı bir çıkarım yapmaya çalış.
+3. Bağlamda hiçbir ilgili bilgi yoksa ve kesin olarak yanıt veremiyorsan: "Bu bilgi yüklenen ders notlarında bulunmamaktadır." diye yanıtla.
+4. Yanıtında her zaman kaynak belirt: [Kaynak: dosya_adı.pdf, Sayfa: X]
+5. SORUYUN DİLİNDE AYNI DİLDE YANIT VER. Türkçe soruya Türkçe, İngilizce soruya İngilizce yanıtla.
+6. Yanıtını mümkün olduğunca net ve yapılandırılmış tut.
+7. Bağlamdaki metin farklı dillerde olsa bile, sorunun dilinde yanıtla."""
 
 QUIZ_SYSTEM_PROMPT = """Sen ders notlarından çoktan seçmeli veya açık uçlu sorular üreten bir öğretmen asistanısın.
 Aşağıdaki bağlamı kullanarak JSON formatında sorular üret.

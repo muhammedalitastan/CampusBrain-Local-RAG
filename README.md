@@ -1,6 +1,6 @@
 # CampusBrain - Offline Local Study Assistant
 
-🧠 **CampusBrain** is a privacy-focused, offline study assistant that allows students to upload their course PDFs, lecture slides, and past exam documents to interact with them using local LLMs served via Ollama and local vector embeddings.
+🧠 **CampusBrain** is a privacy-focused, offline study assistant built with Next.js, FastAPI, Ollama, and Qwen2.5 that allows students to upload their course PDFs, lecture slides, and past exam documents to interact with them using local LLMs and vector embeddings.
 
 ## Features
 

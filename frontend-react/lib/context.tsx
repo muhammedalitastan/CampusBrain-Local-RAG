@@ -293,7 +293,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           setError(error)
           setChatHistory(prev => prev.slice(0, -1))
         },
-        10,
+        15,
         selectedDocuments.length > 0 ? selectedDocuments[0] : undefined
       )
     } catch (err) {

@@ -117,26 +117,28 @@ class RAGEngine:
     ) -> List[Dict[str, Any]]:
         """
         Retrieve relevant document chunks for a query.
-        
+
         Args:
             query: The search query
             k: Number of chunks to retrieve
             filter_source: Optional source filename to filter by
-            
+
         Returns:
             List of retrieved chunks with metadata
         """
         if not self.vector_store:
             print("Vector store not available")
             return []
-        
+
         try:
             # Perform similarity search (FAISS doesn't support metadata filtering)
             results = self.vector_store.similarity_search_with_score(
                 query=query,
                 k=k
             )
-            
+
+            print(f"Retrieved {len(results)} chunks for query: {query[:50]}...")
+
             # Format results and filter by source if specified
             chunks = []
             for doc, score in results:
@@ -147,9 +149,15 @@ class RAGEngine:
                     'metadata': doc.metadata,
                     'score': float(score)  # Convert numpy float to Python float
                 })
-            
+
+            # Print top chunks for debugging
+            if chunks:
+                print(f"Top 3 chunks:")
+                for i, chunk in enumerate(chunks[:3]):
+                    print(f"  {i+1}. Score: {chunk['score']:.4f}, Source: {chunk['metadata'].get('source')}, Content: {chunk['content'][:100]}...")
+
             return chunks
-            
+
         except Exception as e:
             print(f"Error retrieving chunks: {e}")
             return []
